@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow Tours | Curated departures and guided booking</title>
+    <meta
+      name="description"
+      content="Search curated departures by destination, price, and rating, then reserve a trip with clearer details and account tracking."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="/tours" />
+    <meta property="og:site_name" content="Travel Glow" />
+    <meta property="og:title" content="Travel Glow Tours | Curated departures and guided booking" />
+    <meta
+      property="og:description"
+      content="Search curated departures by destination, price, and rating, then reserve a trip with clearer details and account tracking."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/tours" />
+    <meta property="og:image" content="/favicon.ico" />
+    <meta property="og:image:alt" content="Travel Glow icon" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Travel Glow Tours | Curated departures and guided booking" />
+    <meta
+      name="twitter:description"
+      content="Search curated departures by destination, price, and rating, then reserve a trip with clearer details and account tracking."
+    />
+    <meta name="twitter:image" content="/favicon.ico" />
+    <meta name="twitter:image:alt" content="Travel Glow icon" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "#organization",
+            "name": "Travel Glow",
+            "url": "/",
+            "logo": "/favicon.ico",
+            "description": "Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Travel Glow",
+            "url": "/",
+            "publisher": {
+              "@id": "#organization"
+            },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow">Curated departures</p>
+            <h1 class="page-title">Book a trip with enough detail to decide fast.</h1>
+            <p class="section-copy">
+              Filter by destination, price, and sort order, then reserve a departure without leaving the page.
+            </p>
+          </div>
+          <div class="panel hero-side-card">
+            <p class="eyebrow">Booking flow</p>
+            <h2>Search → compare → reserve → manage in your dashboard.</h2>
+            <p>Every booking is confirmed into your account history so you can track, review, or cancel eligible trips later.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <form class="panel filter-shell" id="tourFiltersForm" novalidate data-testid="tour-filters-form">
+            <div class="filter-grid">
+              <div class="field">
+                <label for="tourKeyword">Search</label>
+                <input
+                  id="tourKeyword"
+                  name="q"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Search by tour name or destination…"
+                  data-testid="tour-keyword"
+                />
+              </div>
+              <div class="field">
+                <label for="tourLocation">Destination</label>
+                <select id="tourLocation" name="location" data-testid="tour-location">
+                  <option value="">All destinations</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tourMinPrice">Min price</label>
+                <input
+                  id="tourMinPrice"
+                  name="minPrice"
+                  type="number"
+                  min="0"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="0"
+                />
+              </div>
+              <div class="field">
+                <label for="tourMaxPrice">Max price</label>
+                <input
+                  id="tourMaxPrice"
+                  name="maxPrice"
+                  type="number"
+                  min="0"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="500"
+                />
+              </div>
+              <div class="field">
+                <label for="tourSort">Sort by</label>
+                <select id="tourSort" name="sort">
+                  <option value="latest">Latest arrivals</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="title">Alphabetical</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-actions tour-filter-actions">
+              <button class="btn btn-primary" type="submit" data-testid="tour-filter-submit">Apply filters</button>
+              <button class="btn btn-ghost" type="button" id="tourResetBtn">Reset</button>
+            </div>
+            <p class="form-message" id="tourFilterError" aria-live="polite"></p>
+          </form>
+
+          <div class="results-toolbar">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2 class="section-title">Available premium departures</h2>
+            </div>
+            <p class="section-copy results-summary" id="tourResultsSummary"></p>
+          </div>
+          <div class="chip-row active-filter-row" id="tourActivePills"></div>
+          <div class="card-grid tour-grid" id="toursGrid"></div>
+          <div class="hidden" id="toursEmpty"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-card">
+        <button class="modal-close" data-close-modal="bookingModal" type="button" aria-label="Close booking dialog">
+          &times;
+        </button>
+        <p class="eyebrow">Reserve departure</p>
+        <h2 id="bookingModalTitle">Confirm your booking</h2>
+        <div class="booking-summary-card" id="bookingSummary"></div>
+        <form id="bookingForm" novalidate data-testid="booking-form">
+          <div class="field">
+            <label for="bookingDate">Travel date</label>
+            <input id="bookingDate" name="travelDate" type="date" required data-testid="booking-date" />
+          </div>
+          <div class="field">
+            <label for="bookingGuests">Guests</label>
+            <input id="bookingGuests" name="guests" type="number" min="1" value="1" required data-testid="booking-guests" />
+          </div>
+          <div class="field">
+            <label for="bookingNotes">Trip notes</label>
+            <textarea
+              id="bookingNotes"
+              name="notes"
+              rows="4"
+              maxlength="500"
+              placeholder="Accessibility, pickup, or room preferences…"
+            ></textarea>
+          </div>
+          <p class="form-message" id="bookingFormMessage" aria-live="polite"></p>
+          <button class="btn btn-primary btn-full" id="bookingSubmitBtn" type="submit" data-testid="booking-submit-btn">
+            Confirm booking
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow Tours</p>
+          <h3>Premium departures with clearer decisions.</h3>
+          <p>Filter smarter, book faster, and keep every itinerary in your personal dashboard.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/tours.js"></script>
+  </body>
+</html>

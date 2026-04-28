@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow Admin | Booking, moderation, and editorial tools</title>
+    <meta
+      name="description"
+      content="Review bookings, moderate posts, and publish stories from a single admin console with clear operational states."
+    />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow">Operations console</p>
+            <h1 class="page-title">Run bookings, moderation, and editorial tools from one stable control center.</h1>
+            <p class="section-copy">
+              The admin console keeps high-signal operational data visible while making destructive actions slower and safer.
+            </p>
+          </div>
+          <div class="panel hero-side-card">
+            <p class="eyebrow">Admin workflow</p>
+            <h2>Review stats, manage bookings, moderate content, then move on without losing context.</h2>
+            <p>Tabs remain deep-linkable and data refresh is scoped so operators can stay fast without losing reliability.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="panel gate-card" id="adminGate">This console is available only to signed-in admin accounts.</div>
+
+          <div class="hidden" id="adminContent">
+            <section class="panel admin-overview-panel">
+              <div class="admin-summary-bar" id="adminSummaryBar"></div>
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Platform overview</p>
+                  <h2 class="section-title">Live system snapshot</h2>
+                </div>
+                <button class="btn btn-primary" id="refreshAllAdminBtn" type="button">Refresh all data</button>
+              </div>
+              <div class="stats-grid admin-stats-grid" id="adminStats"></div>
+            </section>
+
+            <section class="panel admin-console-panel">
+              <div class="admin-tab-bar" id="adminTabBar" role="tablist" aria-label="Admin sections">
+                <button class="admin-tab-btn active" data-tab="bookings" type="button" role="tab" aria-selected="true">
+                  Bookings
+                </button>
+                <button class="admin-tab-btn" data-tab="posts" type="button" role="tab" aria-selected="false">
+                  Community
+                </button>
+                <button class="admin-tab-btn" data-tab="blogs" type="button" role="tab" aria-selected="false">
+                  Stories
+                </button>
+                <button class="admin-tab-btn" data-tab="chat" type="button" role="tab" aria-selected="false">
+                  Chat
+                </button>
+              </div>
+
+              <div class="admin-tab-panels">
+                <div class="admin-tab-panel active" id="tab-bookings" role="tabpanel">
+                  <div class="admin-grid">
+                    <section class="panel">
+                      <div class="section-head">
+                        <div>
+                          <p class="eyebrow">Booking management</p>
+                          <h3 class="section-title">Departure queue</h3>
+                        </div>
+                        <button class="btn btn-ghost" id="refreshAdminBookingsBtn" type="button">Refresh</button>
+                      </div>
+                      <div id="adminBookings" data-testid="admin-bookings"></div>
+                    </section>
+
+                    <section class="panel">
+                      <div class="section-head">
+                        <div>
+                          <p class="eyebrow">Calendar</p>
+                          <h3 class="section-title">Upcoming travel dates</h3>
+                        </div>
+                      </div>
+                      <div id="adminCalendar"></div>
+                    </section>
+                  </div>
+                </div>
+
+                <div class="admin-tab-panel" id="tab-posts" role="tabpanel">
+                  <section class="panel">
+                    <div class="section-head">
+                      <div>
+                        <p class="eyebrow">Community moderation</p>
+                        <h3 class="section-title">Recent posts</h3>
+                      </div>
+                      <button class="btn btn-ghost" id="refreshAdminPostsBtn" type="button">Refresh</button>
+                    </div>
+                    <div id="adminPosts" class="post-list"></div>
+                  </section>
+                </div>
+
+                <div class="admin-tab-panel" id="tab-blogs" role="tabpanel">
+                  <section class="panel">
+                    <div class="section-head">
+                      <div>
+                        <p class="eyebrow">Editorial moderation</p>
+                        <h3 class="section-title">Published stories</h3>
+                      </div>
+                      <button class="btn btn-ghost" id="refreshAdminBlogsBtn" type="button">Refresh</button>
+                    </div>
+                    <div id="adminBlogs"></div>
+                  </section>
+                </div>
+
+                <div class="admin-tab-panel" id="tab-chat" role="tabpanel">
+                  <section class="panel">
+                    <div class="section-head">
+                      <div>
+                        <p class="eyebrow">Direct support inbox</p>
+                        <h3 class="section-title">Guest conversations</h3>
+                      </div>
+                      <button class="btn btn-ghost" id="refreshAdminChatBtn" type="button">Refresh</button>
+                    </div>
+
+                    <div class="admin-chat-layout">
+                      <aside class="chat-thread-list" id="adminChatThreads"></aside>
+
+                      <div class="chat-window">
+                        <div class="chat-window-head">
+                          <div>
+                            <p class="eyebrow">Selected thread</p>
+                            <h3 class="section-title chat-title" id="adminChatPartnerName">Select a guest</h3>
+                          </div>
+                          <p class="mini-text" id="adminChatPartnerMeta">Open a conversation to review messages.</p>
+                        </div>
+                        <div class="chat-messages" id="adminChatMessages"></div>
+                        <form class="chat-composer" id="adminChatForm">
+                          <textarea
+                            id="adminChatInput"
+                            name="message"
+                            rows="2"
+                            maxlength="2000"
+                            placeholder="Type a reply..."
+                            aria-label="Admin chat message"
+                            required
+                          ></textarea>
+                          <button class="btn btn-primary" id="adminChatSendBtn" type="submit">Send</button>
+                        </form>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow Admin</p>
+          <h3>Reliable operations for bookings, community, and stories.</h3>
+          <p>Designed for quick scanning, safer moderation, and a cleaner operating rhythm across high-signal tasks.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

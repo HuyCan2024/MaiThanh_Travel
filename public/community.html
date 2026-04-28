@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow Community | Traveller stories and practical advice</title>
+    <meta
+      name="description"
+      content="Join traveller discussions, share trip photos, ask questions, and surface practical advice from real journeys."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="/community" />
+    <meta property="og:site_name" content="Travel Glow" />
+    <meta property="og:title" content="Travel Glow Community | Traveller stories and practical advice" />
+    <meta
+      property="og:description"
+      content="Join traveller discussions, share trip photos, ask questions, and surface practical advice from real journeys."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/community" />
+    <meta property="og:image" content="/favicon.ico" />
+    <meta property="og:image:alt" content="Travel Glow icon" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Travel Glow Community | Traveller stories and practical advice" />
+    <meta
+      name="twitter:description"
+      content="Join traveller discussions, share trip photos, ask questions, and surface practical advice from real journeys."
+    />
+    <meta name="twitter:image" content="/favicon.ico" />
+    <meta name="twitter:image:alt" content="Travel Glow icon" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "#organization",
+            "name": "Travel Glow",
+            "url": "/",
+            "logo": "/favicon.ico",
+            "description": "Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Travel Glow",
+            "url": "/",
+            "publisher": {
+              "@id": "#organization"
+            },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow">Traveller community</p>
+            <h1 class="page-title">See what travellers are saying before and after they book.</h1>
+            <p class="section-copy">
+              Ask questions, share photos, compare experiences, and surface practical planning advice from real trips.
+            </p>
+          </div>
+          <div class="panel hero-side-card">
+            <p class="eyebrow">How it works</p>
+            <h2>Sign in to publish. Browse freely. Moderate cleanly in admin.</h2>
+            <p>Community posts support the booking journey without turning the product into a noisy feed.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="community-shell">
+            <aside class="panel composer-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">New story</p>
+                  <h2 class="section-title">Share a travel insight</h2>
+                </div>
+              </div>
+              <p class="section-copy">
+                Posting requires an account. Add a short takeaway, optional image, and tags that help others discover it.
+              </p>
+              <form id="postForm" novalidate data-testid="post-form">
+                <div class="field">
+                  <label for="postContent">Story or question</label>
+                  <textarea
+                    id="postContent"
+                    name="content"
+                    rows="6"
+                    required
+                    maxlength="2000"
+                    placeholder="Share the one detail future travellers should know…"
+                    data-testid="post-content"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="postImageUrl">Image URL</label>
+                  <input id="postImageUrl" name="imageUrl" type="url" autocomplete="off" placeholder="https://example.com/cover.jpg" />
+                </div>
+                <div class="field">
+                  <label for="postImageFile">Or upload an image</label>
+                  <input id="postImageFile" name="imageFile" type="file" accept="image/*" />
+                </div>
+                <div class="field">
+                  <label for="postTags">Tags</label>
+                  <input id="postTags" name="tags" type="text" autocomplete="off" placeholder="sapa, packing, beach" />
+                </div>
+                <p class="form-message" id="postFormMessage" aria-live="polite"></p>
+                <button class="btn btn-primary btn-full" id="postSubmitBtn" type="submit" data-testid="post-submit-btn">
+                  Publish post
+                </button>
+              </form>
+            </aside>
+
+            <section class="community-feed-shell">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Live feed</p>
+                  <h2 class="section-title">Recent community stories</h2>
+                </div>
+                <button class="btn btn-ghost" id="refreshFeedBtn" type="button">Refresh feed</button>
+              </div>
+              <div class="chip-row active-filter-row" id="communityTagFilters"></div>
+              <p class="section-copy results-summary" id="communityFeedMeta"></p>
+              <div id="communityFeed" class="post-list" data-testid="community-feed"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow Community</p>
+          <h3>Trusted social proof with room for practical advice.</h3>
+          <p>Use stories, questions, and images to improve trip planning without losing the product focus.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/community.js"></script>
+  </body>
+</html>

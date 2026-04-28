@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+playwright-report
+test-results
+tests
+.codex
+.codex-kit
+.codex-tmp
+.vscode

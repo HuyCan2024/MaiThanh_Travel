@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow | Premium booking, community stories, and trip guides</title>
+    <meta
+      name="description"
+      content="Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="/" />
+    <meta property="og:site_name" content="Travel Glow" />
+    <meta property="og:title" content="Travel Glow | Premium booking, community stories, and trip guides" />
+    <meta
+      property="og:description"
+      content="Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/" />
+    <meta property="og:image" content="/favicon.ico" />
+    <meta property="og:image:alt" content="Travel Glow icon" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Travel Glow | Premium booking, community stories, and trip guides" />
+    <meta
+      name="twitter:description"
+      content="Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+    />
+    <meta name="twitter:image" content="/favicon.ico" />
+    <meta name="twitter:image:alt" content="Travel Glow icon" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "#organization",
+            "name": "Travel Glow",
+            "url": "/",
+            "logo": "/favicon.ico",
+            "description": "Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Travel Glow",
+            "url": "/",
+            "publisher": {
+              "@id": "#organization"
+            },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="hero-home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Booking-first travel experience</p>
+            <h1 class="display-title">Plan a premium escape, then manage every step in one calm place.</h1>
+            <p class="section-copy hero-copy-text">
+              Travel Glow brings curated departures, trusted community stories, editorial guides, personal account tools,
+              and admin operations into one polished multi-page platform.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/tours">Explore departures</a>
+              <a class="btn btn-ghost" href="/dashboard">Open your account</a>
+            </div>
+            <div class="hero-metrics" id="homeHeroMetrics"></div>
+          </div>
+
+          <aside class="panel spotlight-panel" aria-labelledby="heroSpotlightHeading">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Signature departure</p>
+                <h2 id="heroSpotlightHeading">Next high-demand itinerary</h2>
+              </div>
+              <span class="pill">Live inventory</span>
+            </div>
+            <div id="homeSpotlight"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-band">
+        <div class="container trust-strip" id="homeProofBar"></div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Why travellers stay</p>
+              <h2 class="section-title">One product, five coordinated touchpoints.</h2>
+            </div>
+            <p class="section-copy section-head-copy">
+              The landing, booking, stories, personal account, and admin tools now work as one coherent system.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="panel feature-card">
+              <p class="eyebrow">Conversion</p>
+              <h3>Booking flows that feel guided, not crowded.</h3>
+              <p>Search, compare, and reserve with clearer pricing, faster forms, and obvious next steps.</p>
+            </article>
+            <article class="panel feature-card">
+              <p class="eyebrow">Trust</p>
+              <h3>Community proof and editorial depth side by side.</h3>
+              <p>User posts and destination stories support the purchase journey without distracting from it.</p>
+            </article>
+            <article class="panel feature-card">
+              <p class="eyebrow">Operations</p>
+              <h3>Personal dashboards and admin tools share the same language.</h3>
+              <p>Customers and operators both get clearer states, better feedback, and more reliable workflows.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Featured tours</p>
+              <h2 class="section-title">Curated departures designed for fast decisions.</h2>
+            </div>
+            <a class="btn btn-ghost" href="/tours">View all tours</a>
+          </div>
+          <div class="card-grid tour-grid" id="homeTours"></div>
+        </div>
+      </section>
+
+      <section class="section section-band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Community signal</p>
+              <h2 class="section-title">Recent stories from travellers already on the road.</h2>
+            </div>
+            <a class="btn btn-ghost" href="/community">Join the community</a>
+          </div>
+          <div class="post-grid" id="homePosts"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Editorial destination desk</p>
+              <h2 class="section-title">Long-form planning content that supports the booking moment.</h2>
+            </div>
+            <a class="btn btn-ghost" href="/blogs">Read the stories</a>
+          </div>
+          <div class="card-grid editorial-grid" id="homeBlogs"></div>
+        </div>
+      </section>
+
+      <section class="section section-cta">
+        <div class="container">
+          <div class="panel cta-panel">
+            <div>
+              <p class="eyebrow">Ready to go</p>
+              <h2 class="section-title">Move from inspiration to confirmed departure in a single session.</h2>
+              <p class="section-copy">
+                Start with curated tours, sign in when you are ready, and keep everything organized inside your account dashboard.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="/tours">Start booking</a>
+              <a class="btn btn-ghost" href="/blogs">Browse travel guides</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow</p>
+          <h3>Premium booking, trusted stories, calm operations.</h3>
+          <p>Built for curated travel planning, community discovery, and day-to-day trip management.</p>
+        </div>
+        <div class="footer-meta">
+          <p>Email: hello@travelglow.com</p>
+          <p>Support line: +84 123 456 789</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

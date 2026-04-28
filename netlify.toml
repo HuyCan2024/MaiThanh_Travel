@@ -1,0 +1,45 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/tours"
+  to = "/tours.html"
+  status = 200
+
+[[redirects]]
+  from = "/community"
+  to = "/community.html"
+  status = 200
+
+[[redirects]]
+  from = "/blogs"
+  to = "/blogs.html"
+  status = 200
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/dashboard.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/settings.html"
+  status = 200
+
+# Proxy API to Render backend.
+# If your Render URL is different, replace the domain below.
+[[redirects]]
+  from = "/api/*"
+  to = "https://travel-glow-platform.onrender.com/api/:splat"
+  status = 200
+  force = true

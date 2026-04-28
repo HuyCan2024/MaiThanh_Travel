@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow Settings | Preferences, privacy, and accessibility</title>
+    <meta
+      name="description"
+      content="Tune language, currency, notifications, privacy, and accessibility settings in one place."
+    />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow" data-i18n="settings.eyebrow">Control center</p>
+            <h1 class="page-title" data-i18n="settings.title">Personalize your experience</h1>
+            <p class="section-copy" data-i18n="settings.copy">
+              Switch language, customize accessibility, and tune privacy plus notification behavior in one place.
+            </p>
+          </div>
+          <div class="panel hero-side-card">
+            <p class="eyebrow" data-i18n="settings.sectionGeneral">General</p>
+            <h2 data-i18n="settings.cardTitle">Preferences sync</h2>
+            <p data-i18n="settings.cardCopy">
+              Your settings are saved instantly for this browser and reused across pages.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <form class="settings-shell" id="settingsForm">
+            <section class="panel settings-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="settings.sectionGeneral">General</p>
+                  <h2 class="section-title settings-section-title" data-i18n="settings.generalTitle">Core preferences</h2>
+                  <p class="settings-section-copy" data-i18n="settings.generalCopy">
+                    Set language, regional formatting, and currency for every page.
+                  </p>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <div class="field">
+                  <label for="settingLanguage" data-i18n="settings.language">Language</label>
+                  <select id="settingLanguage" name="language">
+                    <option value="en" data-i18n="settings.language.en">English</option>
+                    <option value="vi" data-i18n="settings.language.vi">Vietnamese</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingCurrency" data-i18n="settings.currency">Currency</label>
+                  <select id="settingCurrency" name="currency">
+                    <option value="USD">USD</option>
+                    <option value="VND">VND</option>
+                    <option value="EUR">EUR</option>
+                    <option value="SGD">SGD</option>
+                    <option value="JPY">JPY</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingDateStyle" data-i18n="settings.dateStyle">Date style</label>
+                  <select id="settingDateStyle" name="dateStyle">
+                    <option value="short">Short</option>
+                    <option value="medium">Medium</option>
+                    <option value="long">Long</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="settingTimeStyle" data-i18n="settings.timeStyle">Time style</label>
+                  <select id="settingTimeStyle" name="timeStyle">
+                    <option value="short">Short</option>
+                    <option value="medium">Medium</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="settings.sectionDisplay">Display & Accessibility</p>
+                  <h2 class="section-title settings-section-title" data-i18n="settings.displayTitle">Comfort options</h2>
+                  <p class="settings-section-copy" data-i18n="settings.displayCopy">
+                    Adjust text, contrast, motion, and layout density for better readability.
+                  </p>
+                </div>
+              </div>
+              <div class="settings-toggle-list">
+                <label class="toggle-row" for="settingCompactMode">
+                  <span data-i18n="settings.display.compact">Compact layout</span>
+                  <input id="settingCompactMode" name="compactMode" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingLargeText">
+                  <span data-i18n="settings.display.largeText">Larger text</span>
+                  <input id="settingLargeText" name="largeText" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingHighContrast">
+                  <span data-i18n="settings.display.highContrast">High contrast mode</span>
+                  <input id="settingHighContrast" name="highContrast" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingReducedMotion">
+                  <span data-i18n="settings.display.reducedMotion">Reduce animations</span>
+                  <input id="settingReducedMotion" name="reducedMotion" type="checkbox" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel settings-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="settings.sectionNotification">Notifications</p>
+                  <h2 class="section-title settings-section-title" data-i18n="settings.notificationTitle">
+                    How we keep you updated
+                  </h2>
+                  <p class="settings-section-copy" data-i18n="settings.notificationCopy">
+                    Control the channels and message types you want to receive.
+                  </p>
+                </div>
+              </div>
+              <div class="settings-toggle-list">
+                <label class="toggle-row" for="settingNotifyEmail">
+                  <span data-i18n="settings.notify.email">Email updates</span>
+                  <input id="settingNotifyEmail" name="notifyEmail" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingNotifyPush">
+                  <span data-i18n="settings.notify.push">Browser push alerts</span>
+                  <input id="settingNotifyPush" name="notifyPush" type="checkbox" />
+                </label>
+                <p class="mini-text settings-inline-note" data-i18n="settings.notify.pushHint">
+                  When disabled, unread badges update only when you open notifications.
+                </p>
+                <label class="toggle-row" for="settingNotifyBookingReminder">
+                  <span data-i18n="settings.notify.bookingReminder">Booking reminders</span>
+                  <input id="settingNotifyBookingReminder" name="notifyBookingReminder" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingNotifyPromotion">
+                  <span data-i18n="settings.notify.promotion">Promotions and offers</span>
+                  <input id="settingNotifyPromotion" name="notifyPromotion" type="checkbox" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel settings-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="settings.sectionPrivacy">Privacy</p>
+                  <h2 class="section-title settings-section-title" data-i18n="settings.privacyTitle">Visibility and trust</h2>
+                  <p class="settings-section-copy" data-i18n="settings.privacyCopy">
+                    Choose what other travelers can see about your profile and activity.
+                  </p>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <div class="field">
+                  <label for="settingProfileVisibility" data-i18n="settings.privacy.profileVisibility">Profile visibility</label>
+                  <select id="settingProfileVisibility" name="profileVisibility">
+                    <option value="public" data-i18n="settings.privacy.public">Public</option>
+                    <option value="community" data-i18n="settings.privacy.community">Community only</option>
+                    <option value="private" data-i18n="settings.privacy.private">Private</option>
+                  </select>
+                </div>
+              </div>
+              <div class="settings-toggle-list">
+                <label class="toggle-row" for="settingAllowLocationHints">
+                  <span data-i18n="settings.privacy.locationHints">Allow location hints</span>
+                  <input id="settingAllowLocationHints" name="allowLocationHints" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingShowOnlineStatus">
+                  <span data-i18n="settings.privacy.onlineStatus">Show online status</span>
+                  <input id="settingShowOnlineStatus" name="showOnlineStatus" type="checkbox" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel settings-section">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow" data-i18n="settings.sectionChat">Chat</p>
+                  <h2 class="section-title settings-section-title" data-i18n="settings.chatTitle">Messenger behavior</h2>
+                  <p class="settings-section-copy" data-i18n="settings.chatCopy">
+                    Fine-tune message sounds and how unread conversations are surfaced.
+                  </p>
+                </div>
+              </div>
+              <div class="settings-toggle-list">
+                <label class="toggle-row" for="settingChatPlaySound">
+                  <span data-i18n="settings.chat.playSound">Play message sound</span>
+                  <input id="settingChatPlaySound" name="chatPlaySound" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="settingChatAutoOpenUnread">
+                  <span data-i18n="settings.chat.autoOpen">Auto-open unread chat panel</span>
+                  <input id="settingChatAutoOpenUnread" name="chatAutoOpenUnread" type="checkbox" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel settings-actions">
+              <p class="form-message" id="settingsFormMessage" aria-live="polite"></p>
+              <div class="settings-action-row">
+                <button class="btn btn-primary" id="saveSettingsBtn" type="submit" data-i18n="settings.actions.save">
+                  Save settings
+                </button>
+                <button class="btn btn-ghost" id="resetSettingsBtn" type="button" data-i18n="settings.actions.reset">
+                  Reset to defaults
+                </button>
+              </div>
+            </section>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow Settings</p>
+          <h3>Control language, comfort, privacy, and communication in one place.</h3>
+          <p>Built for real users who need clarity, accessibility, and safe defaults.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/settings.js"></script>
+  </body>
+</html>

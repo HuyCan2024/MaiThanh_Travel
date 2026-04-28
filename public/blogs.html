@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow Stories | Destination guides and planning notes</title>
+    <meta
+      name="description"
+      content="Read destination guides, packing advice, and planning notes that support the booking decision and travel preparation."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="/blogs" />
+    <meta property="og:site_name" content="Travel Glow" />
+    <meta property="og:title" content="Travel Glow Stories | Destination guides and planning notes" />
+    <meta
+      property="og:description"
+      content="Read destination guides, packing advice, and planning notes that support the booking decision and travel preparation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="/blogs" />
+    <meta property="og:image" content="/favicon.ico" />
+    <meta property="og:image:alt" content="Travel Glow icon" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Travel Glow Stories | Destination guides and planning notes" />
+    <meta
+      name="twitter:description"
+      content="Read destination guides, packing advice, and planning notes that support the booking decision and travel preparation."
+    />
+    <meta name="twitter:image" content="/favicon.ico" />
+    <meta name="twitter:image:alt" content="Travel Glow icon" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "#organization",
+            "name": "Travel Glow",
+            "url": "/",
+            "logo": "/favicon.ico",
+            "description": "Book curated tours, read destination stories, and manage trips in one polished travel platform built for faster decisions."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Travel Glow",
+            "url": "/",
+            "publisher": {
+              "@id": "#organization"
+            },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow">Editorial destination desk</p>
+            <h1 class="page-title">Long-form travel stories that support real trip planning.</h1>
+            <p class="section-copy">
+              Browse admin-curated destination pieces, packing advice, food routes, and planning frameworks without leaving the product.
+            </p>
+          </div>
+          <div class="panel hero-side-card">
+            <p class="eyebrow">Editorial system</p>
+            <h2>Readable, scannable, and deep-linkable for future upgrades.</h2>
+            <p>The blog grid stays public while admins can publish directly through a controlled composer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="panel hidden" id="blogComposer">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Admin composer</p>
+                <h2 class="section-title">Publish a new destination story</h2>
+              </div>
+            </div>
+            <form id="blogForm" novalidate data-testid="blog-form">
+              <div class="field">
+                <label for="blogTitle">Title</label>
+                <input id="blogTitle" name="title" type="text" required autocomplete="off" data-testid="blog-title" />
+              </div>
+              <div class="field">
+                <label for="blogExcerpt">Excerpt</label>
+                <textarea id="blogExcerpt" name="excerpt" rows="3" required placeholder="A concise hook for the card view…"></textarea>
+              </div>
+              <div class="field">
+                <label for="blogContent">Story content</label>
+                <textarea id="blogContent" name="content" rows="8" required placeholder="Write the full story, guide, or destination brief…"></textarea>
+              </div>
+              <div class="form-grid form-grid-two">
+                <div class="field">
+                  <label for="blogLocation">Location label</label>
+                  <input id="blogLocation" name="location" type="text" autocomplete="off" placeholder="Sapa, Vietnam" />
+                </div>
+                <div class="field">
+                  <label for="blogTags">Tags</label>
+                  <input id="blogTags" name="tags" type="text" autocomplete="off" placeholder="food, planning, packing" />
+                </div>
+              </div>
+              <div class="form-grid form-grid-two">
+                <div class="field">
+                  <label for="blogImageUrl">Cover image URL</label>
+                  <input id="blogImageUrl" name="coverImageUrl" type="url" placeholder="https://example.com/story-cover.jpg" />
+                </div>
+                <div class="field">
+                  <label for="blogImageFile">Or upload a cover image</label>
+                  <input id="blogImageFile" name="coverImageFile" type="file" accept="image/*" />
+                </div>
+              </div>
+              <p class="form-message" id="blogFormMessage" aria-live="polite"></p>
+              <button class="btn btn-primary" id="blogSubmitBtn" type="submit" data-testid="blog-submit-btn">Publish story</button>
+            </form>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Published stories</p>
+              <h2 class="section-title">Destination guides & planning notes</h2>
+            </div>
+            <button class="btn btn-ghost" id="refreshBlogsBtn" type="button">Refresh stories</button>
+          </div>
+
+          <div class="card-grid editorial-grid" id="blogsGrid" data-testid="blogs-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="blogDetailModal" role="dialog" aria-modal="true" aria-labelledby="blogDetailTitle">
+      <div class="modal-card blog-modal-card">
+        <button class="modal-close" data-close-modal="blogDetailModal" type="button" aria-label="Close article detail">
+          &times;
+        </button>
+        <article class="blog-detail-shell">
+          <p class="eyebrow">Editorial story</p>
+          <h2 id="blogDetailTitle"></h2>
+          <p class="blog-detail-meta" id="blogDetailMeta"></p>
+          <p class="section-copy" id="blogDetailAuthor"></p>
+          <img class="blog-detail-image hidden" id="blogDetailImage" alt="" width="960" height="640" />
+          <div class="chip-row" id="blogDetailTags"></div>
+          <div class="blog-detail-content" id="blogDetailContent"></div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow Stories</p>
+          <h3>Destination content designed to move planning forward.</h3>
+          <p>Read long-form guides, then move directly into booking and account management with less friction.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/blogs.js"></script>
+  </body>
+</html>

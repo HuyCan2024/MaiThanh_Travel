@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Glow Dashboard | Your bookings, profile, and posts</title>
+    <meta
+      name="description"
+      content="Manage your profile, bookings, and community posts from a signed-in workspace built for quick trip updates."
+    />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="theme-color" content="#133847" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-backdrop" aria-hidden="true"></div>
+    <header id="siteHeader"></header>
+
+    <main id="mainContent" class="page-main">
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <p class="eyebrow">Personal trip center</p>
+            <h1 class="page-title">Keep your profile, bookings, and posts in one clear workspace.</h1>
+            <p class="section-copy">
+              Once signed in, you can update your profile, review bookings, and manage your own community contributions from one screen.
+            </p>
+          </div>
+          <div class="panel hero-side-card">
+            <p class="eyebrow">Account-first UX</p>
+            <h2>Fewer hidden states, clearer status tags, faster actions.</h2>
+            <p>Your account view reflects what changed, what is upcoming, and what still needs attention.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="panel gate-card" id="dashboardGate">Sign in to access your Travel Glow dashboard.</div>
+
+          <div class="dashboard-shell hidden" id="dashboardContent">
+            <section class="panel dashboard-summary-panel">
+              <div class="dashboard-summary-grid">
+                <div id="dashboardSummary"></div>
+                <div class="stats-grid" id="dashboardMetrics"></div>
+              </div>
+            </section>
+
+            <section class="dashboard-grid">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Profile</p>
+                    <h2 class="section-title">Your account details</h2>
+                  </div>
+                </div>
+                <div class="profile-shell">
+                  <div class="profile-preview" id="profilePreview"></div>
+                  <form id="profileForm" novalidate data-testid="profile-form">
+                    <div class="field">
+                      <label for="profileName">Display name</label>
+                      <input id="profileName" name="name" type="text" required autocomplete="name" />
+                    </div>
+                    <div class="field">
+                      <label for="profileBio">Bio</label>
+                      <textarea id="profileBio" name="bio" rows="4" maxlength="300" placeholder="Add a short travel bio…"></textarea>
+                    </div>
+                    <div class="form-grid form-grid-two">
+                      <div class="field">
+                        <label for="profileAvatarUrl">Avatar URL</label>
+                        <input id="profileAvatarUrl" name="avatarUrl" type="url" placeholder="https://example.com/avatar.jpg" />
+                      </div>
+                      <div class="field">
+                        <label for="profileAvatarFile">Or upload an avatar</label>
+                        <input id="profileAvatarFile" name="avatarFile" type="file" accept="image/*" />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="profilePassword">New password</label>
+                      <input id="profilePassword" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Leave blank to keep the current password" />
+                    </div>
+                    <p class="form-message" id="profileFormMessage" aria-live="polite"></p>
+                    <button class="btn btn-primary" id="profileSubmitBtn" type="submit">Save account</button>
+                  </form>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Upcoming & past</p>
+                    <h2 class="section-title">Your bookings</h2>
+                  </div>
+                  <button class="btn btn-ghost" id="refreshBookingsBtn" type="button">Refresh bookings</button>
+                </div>
+                <div class="booking-list" id="myBookings" data-testid="my-bookings"></div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Community footprint</p>
+                    <h2 class="section-title">Your recent posts</h2>
+                  </div>
+                  <button class="btn btn-ghost" id="refreshMyPostsBtn" type="button">Refresh posts</button>
+                </div>
+                <div class="post-list" id="myPosts"></div>
+              </section>
+
+              <section class="panel hidden" id="adminMessengerSection">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Admin messenger</p>
+                    <h2 class="section-title">Customer conversations</h2>
+                  </div>
+                  <div class="hero-actions">
+                    <button class="btn btn-ghost" id="toggleAdminMessengerBtn" type="button">Messenger</button>
+                    <button class="btn btn-ghost" id="refreshAdminMessengerBtn" type="button">Refresh</button>
+                  </div>
+                </div>
+
+                <div class="admin-messenger-shell hidden" id="adminMessengerShell">
+                  <aside class="chat-thread-list" id="adminDashboardThreads"></aside>
+
+                  <div class="chat-window support-chat-window">
+                    <div class="chat-window-head">
+                      <div>
+                        <p class="eyebrow">Selected chat</p>
+                        <h3 class="section-title chat-title" id="adminDashboardPartnerName">Select a customer</h3>
+                      </div>
+                      <p class="mini-text" id="adminDashboardPartnerMeta">Open a customer thread to chat.</p>
+                    </div>
+                    <div class="chat-messages" id="adminDashboardMessages"></div>
+                    <form class="chat-composer" id="adminDashboardChatForm">
+                      <textarea
+                        id="adminDashboardChatInput"
+                        name="message"
+                        rows="2"
+                        maxlength="2000"
+                        placeholder="Type a reply..."
+                        aria-label="Admin dashboard chat message"
+                        required
+                      ></textarea>
+                      <button class="btn btn-primary" id="adminDashboardSendBtn" type="submit">Send</button>
+                    </form>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="eyebrow">Travel Glow Dashboard</p>
+          <h3>Your profile, booking history, and posts in one calm workspace.</h3>
+          <p>Update details quickly, scan trip status easily, and manage your personal contribution without friction.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="authMount"></div>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>
