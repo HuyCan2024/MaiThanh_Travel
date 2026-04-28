@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: travel-glow-platform
+    name: maithanh-travel
     runtime: node
     plan: starter
     autoDeploy: true

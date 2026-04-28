@@ -36,10 +36,11 @@
   to = "/settings.html"
   status = 200
 
-# Proxy API to Render backend.
-# If your Render URL is different, replace the domain below.
+# Proxy API to your Render backend.
+# Replace YOUR_RENDER_SERVICE with your real service subdomain.
+# Example: https://travel-glow-platform-xxxx.onrender.com
 [[redirects]]
   from = "/api/*"
-  to = "https://travel-glow-platform.onrender.com/api/:splat"
+  to = "https://maithanh-travel.onrender.com/api/:splat"
   status = 200
   force = true
